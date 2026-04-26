@@ -1,0 +1,118 @@
+:root {
+  --bg-void: #020b14;
+  --bg-deep: #040f1c;
+  --bg-panel: #061524;
+  --bg-card: #081a2e;
+  --bg-card-hover: #0a2040;
+  --border-dim: rgba(0, 200, 255, 0.08);
+  --border-glow: rgba(0, 200, 255, 0.25);
+  --border-hot: rgba(0, 200, 255, 0.6);
+  --cyan: #00c8ff;
+  --cyan-dim: rgba(0, 200, 255, 0.15);
+  --cyan-glow: rgba(0, 200, 255, 0.4);
+  --red-alert: #ff3b3b;
+  --red-dim: rgba(255, 59, 59, 0.15);
+  --amber: #ffaa00;
+  --amber-dim: rgba(255, 170, 0, 0.15);
+  --green-safe: #00ff88;
+  --green-dim: rgba(0, 255, 136, 0.15);
+  --text-primary: #e8f4ff;
+  --text-secondary: #6b9ab8;
+  --text-muted: #2d5570;
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 2px; }
+
+/* Animations */
+@keyframes pulse-border {
+  0%, 100% { border-color: var(--border-glow); box-shadow: 0 0 8px var(--cyan-dim); }
+  50% { border-color: var(--border-hot); box-shadow: 0 0 20px var(--cyan-glow); }
+}
+
+@keyframes data-stream {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+  96% { opacity: 0.6; }
+  97% { opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes number-tick {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Map styles */
+.leaflet-container {
+  background: #020b14 !important;
+  font-family: var(--font-body) !important;
+}
+.leaflet-tile {
+  filter: brightness(0.3) saturate(0.4) hue-rotate(180deg) !important;
+}
+.leaflet-control-attribution { display: none; }
+.leaflet-control-zoom a {
+  background: var(--bg-card) !important;
+  color: var(--cyan) !important;
+  border-color: var(--border-glow) !important;
+}

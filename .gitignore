@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+venv/
+
+# Environment variables (NEVER push this)
+.env
+
+# Uploads (too large)
+backend/uploads/
+ai-services/uploads/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# React build
+frontend/build/
+
+# OS files
+.DS_Store
+Thumbs.db
